@@ -9,27 +9,28 @@ pi = math.pi
 ### Gaussian-shaped profile (see the paper).
 
 
+
 ##zeta profile
 def curvature_profile_zeta(rf,muf,rmf):
-        b=1.05;
+        b=5.29/2.;
         xf = rf/rmf;
         zeta_g = muf*np.exp(-(xf)**(2.*b));
         return zeta_g
 ##derivative of zeta
 def curvature_profile_zeta_der(rf,muf,rmf):
-        b=1.05;
+        b=5.29/2.;
         xf = rf/rmf;
         output=(-2.*(b*(np.exp(((-xf**(2.*b)))))*(((xf**(-1.+(2.*b)))*muf))))/rmf;
         return output
 #second derivative of zeta
 def curvature_profile_zeta_der2(rf,muf,rmf):
-        b=1.05;
+        b=5.29/2.;
         xf = rf/rmf
         output=2.*((np.exp(((-(xf**(2*b))))))*((rmf**-2.)*((-1.+(2.*(xf**(2*b))))*xf**(-2+2*b)*muf)));        
         return output
 ####ratio zeta'/r
 def curvature_profile_zeta_der_div_r(rf,muf,rmf):
-        b=1.05;
+        b=5.29/2.;
         xf = rf/rmf
         output=-2.*((np.exp(((-(xf**(2.*b))))))*((rmf**-2.)*muf)*b*xf**(-2+2*b));              
         return output
